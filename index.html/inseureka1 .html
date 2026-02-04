@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inseureka Insurance - The Future of Protection</title>
+    <style>
+        :root {
+            --primary-color: #0a1f44; /* Deep Tech Blue */
+            --secondary-color: #00d2ff; /* AI Cyan/Blue Accent */
+            --accent-color: #f4f7f6;
+            --text-color: #333;
+            --white: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            background-color: #f0f2f5;
+            line-height: 1.6;
+        }
+
+        /* --- Header --- */
+        header {
+            background: var(--primary-color);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border-bottom: 2px solid var(--secondary-color);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 15px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span { color: var(--secondary-color); }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--secondary-color); }
+
+        /* --- Hero Section --- */
+        .hero {
+            /* Using a futuristic abstract background */
+            background: linear-gradient(rgba(10, 31, 68, 0.85), rgba(10, 31, 68, 0.7)), 
+                        url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+            padding: 120px 20px;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px var(--secondary-color);
+        }
+
+        /* --- Company Details Section --- */
+        .section-title {
+            text-align: center;
+            margin: 50px 0 40px;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            font-size: 2rem;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--secondary-color);
+            margin: 10px auto 0;
+        }
+
+        .company-info {
+            background-color: var(--white);
+            padding: 20px 0 60px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .info-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .info-card h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+
+        .info-label { font-weight: 600; color: #666; }
+        .info-value { text-align: right; color: #000; font-weight: 500;}
+
+        /* --- Plans Section --- */
+        .plans-section {
+            padding: 60px 0 100px;
+            background-color: #f0f2f5;
+        }
+
+        .plan-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 40px;
+        }
+
+        /* Card Design with Images */
+        .plan-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .plan-image-container {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .plan-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .plan-card:hover .plan-image-container img {
+            transform: scale(1.1);
+        }
+
+        .plan-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            padding: 20px;
+            color: white;
+        }
+
+        .plan-overlay h2 {
+            margin: 0;
+            font-size: 1.6rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .plan-overlay span {
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        .plan-body {
+            padding: 30px;
+        }
+
+        .plan-highlights {
+            margin-bottom: 20px;
+        }
+        
+        .plan-highlights p {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+        }
+
+        .feature-list li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        .feature-list li::before {
+            content: "✦";
+            color: var(--secondary-color);
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+        }
+
+        .price-tag {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .price-tag .amount {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: block;
+            color: var(--secondary-color);
+        }
+        
+        .price-tag .label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #050d1a;
+            color: #8892b0;
+            padding: 60px 0 30px;
+            font-size: 0.9rem;
+            border-top: 3px solid var(--secondary-color);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+        }
+
+        .disclaimer {
+            border-top: 1px solid #1c2a45;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #556080;
+        }
+        
+        /* Table Styles */
+        .modern-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        .modern-table th, .modern-table td {
+            text-align: left;
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+        }
+        .modern-table th {
+            color: var(--primary-color);
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">INSEUREKA<span>.</span></div>
+                <div class="nav-links">
+                    <a href="#about">Corporate Profile</a>
+                    <a href="#plans">Elite Plans</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>The Future of Wealth Protection</h1>
+            <p>Smart, Secure, and Digital. Experience the next generation of insurance brokerage with Inseureka.</p>
+            <a href="#plans" class="cta-button">View Our Plans</a>
+        </div>
+    </section>
+
+    <section id="about" class="company-info">
+        <div class="container">
+            <h2 class="section-title">Corporate Credentials</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>Official Registry</h3>
+                    <div class="info-row"><span class="info-label">Company Name</span> <span class="info-value">INSEUREKA INSURANCE BROKERS PVT. LTD.</span></div>
+                    <div class="info-row"><span class="info-label">CIN</span> <span class="info-value">U66220MH2025PTC459366</span></div>
+                    <div class="info-row"><span class="info-label">Registration No.</span> <span class="info-value">459366</span></div>
+                    <div class="info-row"><span class="info-label">ROC</span> <span class="info-value">RoC-Mumbai</span></div>
+                </div>
+
+                <div class="info-card">
+                    <h3>Capital Structure</h3>
+                    <div class="info-row"><span class="info-label">Paid-up Capital</span> <span class="info-value">₹10,00,000</span></div>
+                    <div class="info-row"><span class="info-label">Auth. Capital</span> <span class="info-value">₹1,00,00,000</span></div>
+                    <div class="info-row"><span class="info-label">Listing Status</span> <span class="info-value">Unlisted</span></div>
+                    <div class="info-row"><span class="info-label">Company Class</span> <span class="info-value">Private (Non-Govt)</span></div>
+                </div>
+
+                <div class="info-card">
+                    <h3>Leadership</h3>
+                    <table class="modern-table">
+                        <tr>
+                            <th>Director Name</th>
+                            <th>Designation</th>
+                            <th>Since</th>
+                        </tr>
+                        <tr>
+                            <td>Shaurya Dipesh Sheth</td>
+                            <td>Director</td>
+                            <td>18-10-2025</td>
+                        </tr>
+                        <tr>
+                            <td>Dimple Dipesh Sheth</td>
+                            <td>Director</td>
+                            <td>18-10-2025</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="plans" class="plans-section">
+        <div class="container">
+            <h2 class="section-title">Exclusive Inseureka Plans</h2>
+            <div class="plan-container">
+                
+                <div class="plan-card">
+                    <div class="plan-image-container">
+                        <img src="https://images.unsplash.com/photo-1626265774643-f1943311a86b?q=80&w=2070&auto=format&fit=crop" alt="AI Generated Shield Protection">
+                        <div class="plan-overlay">
+                            <h2>Inseureka Secure InstaIncome</h2>
+                            <span>Guaranteed Wealth Generator</span>
+                        </div>
+                    </div>
+                    <div class="plan-body">
+                        <div class="plan-highlights">
+                            <p>"Secure your legacy with guaranteed early income and loyalty additions."</p>
+                            <ul class="feature-list">
+                                <li><strong>Sum Assured:</strong> ₹7,00,00,000 (Death Benefit)</li>
+                                <li><strong>Policy Term:</strong> 30 Years Coverage</li>
+                                <li><strong>Pay Term:</strong> 12 Years Only</li>
+                                <li><strong>Benefit:</strong> Guaranteed Early Income + Loyalty Boosters</li>
+                            </ul>
+                        </div>
+                        <div class="price-tag">
+                            <span class="label">Annual Premium Investment</span>
+                            <span class="amount">₹1,00,00,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plan-card">
+                    <div class="plan-image-container">
+                        <img src="https://images.unsplash.com/photo-1639322537228-f710d846310a?q=80&w=2232&auto=format&fit=crop" alt="AI Generated Future Finance">
+                        <div class="plan-overlay">
+                            <h2>Inseureka InstaGain Plan</h2>
+                            <span>High-Growth Return on Premium</span>
+                        </div>
+                    </div>
+                    <div class="plan-body">
+                        <div class="plan-highlights">
+                            <p>"Maximize returns with 150% Return of Premium (ROP) and steady income."</p>
+                            <ul class="feature-list">
+                                <li><strong>Maturity Value:</strong> ₹2,71,08,199 (Est.)</li>
+                                <li><strong>ROP:</strong> 150% Return of Premium</li>
+                                <li><strong>Income Period:</strong> 30 Years</li>
+                                <li><strong>Flexibility:</strong> Income + Growth Option</li>
+                            </ul>
+                        </div>
+                        <div class="price-tag">
+                            <span class="label">Annual Premium Investment</span>
+                            <span class="amount">₹1,00,00,000</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h4>Registered Headquarters</h4>
+                    <p style="color: #fff;">
+                        4C, Floor-4, Verma Medicine Research Trust,<br>
+                        Parel, Mumbai, Maharashtra 400012<br>
+                        India
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>Get in Touch</h4>
+                    <p><strong>Email:</strong> inseurekainsurance@gmail.com</p>
+                    <p><strong>Status:</strong> Active (Last Updated: 04-11-2025)</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <p><a href="#" style="color:#8892b0;">Privacy Policy</a></p>
+                    <p><a href="#" style="color:#8892b0;">Terms of Use</a></p>
+                </div>
+            </div>
+            <div class="disclaimer">
+                <p>&copy; 2026 INSEUREKA INSURANCE BROKERS PRIVATE LIMITED. All Rights Reserved.</p>
+                <p>Insurance is the subject matter of solicitation. Images are for representative purposes only.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
